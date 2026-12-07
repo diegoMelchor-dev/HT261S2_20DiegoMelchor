@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="720.0" prefWidth="1100.0" spacing="12.0"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="vallegrande.edu.pe.demo.controller.ReparacionController">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0"/>
+    </padding>
+
+    <fx:define>
+        <ToggleGroup fx:id="grupoEstado"/>
+    </fx:define>
+
+    <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Gestion de reparaciones"/>
+
+    <GridPane hgap="12.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="110.0"/>
+            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0"/>
+            <ColumnConstraints minWidth="110.0"/>
+            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0"/>
+        </columnConstraints>
+
+        <Label text="DNI del cliente" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtDni" promptText="8 digitos" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Nombre del cliente" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtNombre" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+        <Label text="Tipo de dispositivo" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Tecnico responsable" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cmbTecnico" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+        <Label text="Marca" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtMarca" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Modelo" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtModelo" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+        <Label text="Fecha de recepcion" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <Label text="Costo (S/)" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+        <TextField fx:id="txtCosto" promptText="0.00" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+
+        <Label text="Estado" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <HBox spacing="14.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+            <RadioButton selected="true" text="Pendiente" toggleGroup="$grupoEstado"/>
+            <RadioButton text="En reparacion" toggleGroup="$grupoEstado"/>
+            <RadioButton text="Finalizado" toggleGroup="$grupoEstado"/>
+        </HBox>
+        <Label text="Garantia" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+        <CheckBox fx:id="chkGarantia" text="Equipo en garantia" GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+
+        <Label text="Problema reportado" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <TextField fx:id="txtProblema" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+        <Label text="Diagnostico tecnico" GridPane.columnIndex="2" GridPane.rowIndex="5"/>
+        <TextField fx:id="txtDiagnostico" GridPane.columnIndex="3" GridPane.rowIndex="5"/>
+    </GridPane>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Button onAction="#guardar" prefWidth="110.0" text="Guardar"/>
+        <Button onAction="#actualizar" prefWidth="110.0" text="Actualizar"/>
+        <Button onAction="#eliminar" prefWidth="110.0" text="Eliminar"/>
+        <Button onAction="#limpiar" prefWidth="110.0" text="Limpiar"/>
+        <Button onAction="#volver" prefWidth="140.0" text="Volver al menu"/>
+    </HBox>
+
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" prefWidth="60.0" text="Codigo"/>
+            <TableColumn fx:id="colDni" prefWidth="85.0" text="DNI"/>
+            <TableColumn fx:id="colNombre" prefWidth="150.0" text="Cliente"/>
+            <TableColumn fx:id="colTipo" prefWidth="130.0" text="Tipo"/>
+            <TableColumn fx:id="colMarca" prefWidth="80.0" text="Marca"/>
+            <TableColumn fx:id="colModelo" prefWidth="110.0" text="Modelo"/>
+            <TableColumn fx:id="colFecha" prefWidth="90.0" text="Fecha"/>
+            <TableColumn fx:id="colTecnico" prefWidth="120.0" text="Tecnico"/>
+            <TableColumn fx:id="colEstado" prefWidth="100.0" text="Estado"/>
+            <TableColumn fx:id="colCosto" prefWidth="70.0" text="Costo"/>
+            <TableColumn fx:id="colGarantia" prefWidth="70.0" text="Garantia"/>
+        </columns>
+    </TableView>
+</VBox>
